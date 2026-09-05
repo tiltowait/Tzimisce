@@ -4,7 +4,6 @@ import logging
 import os
 
 import discord
-import statcord
 from discord.ext import commands
 from dotenv import load_dotenv
 
@@ -36,13 +35,6 @@ bot = commands.AutoShardedBot(
 )
 
 bot.remove_command("help")
-
-# Statcord
-if (statcord_token := os.getenv("STATCORD")) is not None:
-    api = statcord.Client(bot, statcord_token)
-    api.start_loop()
-else:
-    api = None
 
 
 @bot.event
@@ -129,13 +121,6 @@ async def on_guild_update(before, after):
 async def on_guild_channel_delete(channel):
     """Removes initiative from the deleted channel."""
     storyteller.initiative.remove_table(channel.id)
-
-
-@bot.event
-async def on_application_command(ctx):
-    """Post to Statcord."""
-    if api is not None:
-        api.command_run(ctx)
 
 
 @bot.event
