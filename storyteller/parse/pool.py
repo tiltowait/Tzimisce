@@ -9,7 +9,7 @@ from storyteller import engine, roll  # pylint: disable=cyclic-import
 from .response import Response
 
 __poolx = re.compile(
-    r"^(?P<pool>-?\d+)[\s@]?(?P<difficulty>\d+)?\s?(?P<auto>[+-]?\d+)?(?: (?P<specialty>\D[^#]*))?$"
+    r"^(?P<pool>-?\d+)(?:[\s@](?P<difficulty>\d+)(?=\s|$))?(?:\s(?P<auto>[+-]?\d+)(?=\s|$))?(?:\s(?P<specialty>[^#]+))?$"
 )
 
 # These embed colors are used for giving at-a-glance notice if a roll was
