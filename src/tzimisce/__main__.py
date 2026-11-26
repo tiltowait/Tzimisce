@@ -216,7 +216,7 @@ def __status_message():
 
 interface_dir = os.path.dirname(interface.__file__)
 for filename in os.listdir(interface_dir):
-    if filename.endswith(".py"):
+    if filename.endswith(".py") and not filename.startswith("__"):
         bot.load_extension(f"interface.{filename[:-3]}")
 
 
