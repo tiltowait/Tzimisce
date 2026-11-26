@@ -1,4 +1,0 @@
-python-dotenv
-psycopg2-binary==2.9.5
-dice==3.1.2
-py-cord==2.4.1

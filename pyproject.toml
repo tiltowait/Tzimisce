@@ -1,0 +1,21 @@
+[project]
+name = "tzimisce"
+version = "0.1.0"
+description = "A Discord dicebot for classic World of Darkness tabletop RPGs"
+requires-python = ">=3.9,<3.12"
+dependencies = [
+    "dice>=4.0.0",
+    "psycopg2-binary==2.9.12",
+    "py-cord==2.4.1",
+    "python-dotenv>=1.2.1",
+]
+
+[project.scripts]
+tzimisce = "tzimisce.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/storyteller", "src/interface", "src/tzimisce"]

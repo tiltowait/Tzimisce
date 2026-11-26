@@ -46,12 +46,14 @@ Unable to see the results? Make sure the bot has the permissions above. If you s
 Should you wish to run the bot locally, you will need to obtain a Discord developer key [here](https://discord.com/developers/applications).
 
 ### Setup
-\[Tzimisce\] requires version >=3.9 of [Python](https://www.python.org) and [PostgreSQL](https://www.postgresql.org) with SSL support enabled (which means you need an SSL certificate). You will also need a Discord developer token and, if you intend on making your fork available on [the Discord Bot List](https://top.gg), a top.gg API token.
+\[Tzimisce\] requires [Python](https://www.python.org) 3.9–3.11 and [PostgreSQL](https://www.postgresql.org) with SSL support enabled (which means you need an SSL certificate). You will also need a Discord developer token.
 
-Finally, you will need to use PIP to install [psycopg2](https://pypi.org/project/psycopg2/), [py-cord](https://pypi.org/project/py-cord/2.0.0b1/), [dice](https://pypi.org/project/dice/), and [topggpy](https://pypi.org/project/topggpy/). Typically, you can install these dependencies with `pip -r requirements.txt`, but the command may differ on your system if you have multiple Python versions installed.
+Dependencies are managed with [uv](https://docs.astral.sh/uv/). From the repository root, run `uv sync` to create a virtual environment and install everything. uv will use Python 3.11, as pinned in `.python-version`. (Python 3.12+ is not supported: `py-cord` 2.4.1 depends on an `aiohttp` version with no wheels past 3.11.)
+
+`psycopg2-binary` has no prebuilt wheels on some platforms (e.g. FreeBSD), in which case it builds from source and needs `pg_config` on your `PATH`. Install your OS's PostgreSQL client package first.
 
 #### Setting the Environment Variables
-Store your API token in an environment variable called `TZIMISCE_TOKEN`. Store your PostgreSQL server address in an environment variable named `DATABASE_URL`. (Optional: If listing in the Discord Bot List, set `TOPGG_TOKEN`.) Dotenv is recommended for this.
+Store your API token in an environment variable called `TZIMISCE_TOKEN`. Store your PostgreSQL server address in an environment variable named `DATABASE_URL`. Dotenv is recommended for this; a `.env` file in the working directory is loaded automatically.
 
 ### Run the Bot
-Make sure Postgres is running, then enter `python masquerade.py` to run the bot. Like before, this command may differ if your system has multiple Python versions installed.
+Make sure Postgres is running, then run `uv run tzimisce` (or `uv run python -m tzimisce`).

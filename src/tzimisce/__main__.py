@@ -7,6 +7,7 @@ import discord
 from discord.ext import commands
 from dotenv import load_dotenv
 
+import interface
 import storyteller
 
 # Setup
@@ -213,11 +214,17 @@ def __status_message():
 
 # END BOT DEFINITIONS
 
-for filename in os.listdir("./interface"):
+interface_dir = os.path.dirname(interface.__file__)
+for filename in os.listdir(interface_dir):
     if filename.endswith(".py"):
         bot.load_extension(f"interface.{filename[:-3]}")
 
 
-if __name__ == "__main__":
+def main():
+    """Entry point for the tzimisce console script."""
     # Track guild count in top.gg. Only do this in production, not in dev setting
     bot.run(os.environ["TZIMISCE_TOKEN"])
+
+
+if __name__ == "__main__":
+    main()
