@@ -108,7 +108,7 @@ def __pool_roll(ctx, command: dict) -> Union[str, discord.Embed]:
     autos = int(command["auto"] or 0)
 
     specialty = command["specialty"]  # Doubles 10s if set
-    if specialty.casefold() == "yes":
+    if specialty is not None and specialty.casefold() == "yes":
         return "Actually put a specialty, you coward. You absolute scrub. None of this 'yes' BS."
 
     options["double_tens"] = __should_double(command, specialty is not None)
