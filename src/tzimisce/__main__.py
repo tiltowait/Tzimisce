@@ -26,7 +26,7 @@ if (debug_guild := os.getenv("DEBUG")) is not None:
     logging.info("Debugging on %s", debug_guild)
     debug_guild = [int(debug_guild)]
 
-intents = discord.Intents(guilds=True, members=True)
+intents = discord.Intents(guilds=True)
 
 bot = commands.AutoShardedBot(
     command_prefix=determine_prefix,
